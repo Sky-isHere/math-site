@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فراسوی شهود | عماد فاریابی</title>
+    
+    <!-- Fonts: Vazirmatn -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- 1. GLOBAL VARIABLES & RESET --- */
+        :root {
+            --bg-deep: #050507;
+            --bg-card: #101014;
+            --accent-cyan: #00d2ff;
+            --accent-purple: #9d00ff;
+            --accent-gold: #ffd700;
+            --text-main: #e0e0e0;
+            --font-main: 'Vazirmatn', sans-serif; 
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* --- 2. HOME PAGE (DASHBOARD) STYLES --- */
+        #home-page {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 40px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dashboard-header p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 250px;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .project-card:hover::before { opacity: 1; }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--accent-cyan);
+            margin-bottom: 20px;
+            opacity: 0.8;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover .card-icon {
+            transform: scale(1.1);
+            color: #fff;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .card-arrow {
+            align-self: flex-end;
+            color: var(--accent-cyan);
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover .card-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* --- 3. CONTENT PAGES (HIDDEN BY DEFAULT) --- */
+        .content-page {
+            display: none; /* Hidden initially */
+            animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 4. BACK TO HOME BUTTON --- */
+        .home-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--accent-cyan);
+            color: #000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+            cursor: pointer;
+            z-index: 9999;
+            transition: transform 0.3s;
+            border: none;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.1) rotate(-10deg);
+        }
+        
+        .home-btn.hidden { display: none; }
+
+        /* --- 5. INNER CONTENT STYLES --- */
+       /* --- اصلاح سراسری هدر تمام تحقیقات (GLOBAL HERO FIX) --- */
+
+.hero {
+    /* حذف پس‌زمینه و سایه‌های مزاحم */
+    background: transparent !important;
+    box-shadow: none !important; 
+    
+    /* تنظیم ارتفاع و پوزیشن */
+    height: 60vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    
+    /* لبه پایین رو نرم و گرد نگه می‌داریم ولی بدون سیاهی تیز */
+    border-radius: 0 0 60px 60px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* یک خط خیلی محو */
+    
+    margin-bottom: 50px;
+}
+
+/* لایه تاریک روی عکس (Overlay) - الان خیلی نرم‌تر شده */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    /* این گرادینت باعث میشه عکس به نرمی توی سیاهی محو بشه (دیگه خط تیز نداره) */
+    background: linear-gradient(to bottom, 
+        rgba(0,0,0,0.3) 0%, 
+        rgba(0,0,0,0.6) 60%, 
+        #000000 100%
+    ) !important;
+    z-index: 1;
+}
+
+/* محتوای متنی وسط هدر */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    
+    /* اطمینان میدیم که هیچ باکس سیاهی پشت متن نیست */
+    background: transparent !important;
+    backdrop-filter: none !important;
+}
+
+/* بزرگ کردن و خوشگل کردن تیتر تحقیقات */
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    margin: 10px 0;
+    color: #fff;
+    /* سایه متن برای خوانایی روی هر عکسی */
+    text-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    letter-spacing: -2px;
+}
+
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            letter-spacing: -2px;
+        }
+        .video-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; opacity: 0.4; z-index: 0;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/2/21/Mandel_zoom_00_mandelbrot_set.jpg') no-repeat center center/cover;
+            animation: slowZoom 20s infinite alternate;
+        }
+        @keyframes slowZoom { from {transform: scale(1);} to {transform: scale(1.2);} }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 20%, #020204 90%); z-index: 1;
+        }
+        .hero-content { z-index: 2; position: relative; width: 100%; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; position: relative; z-index: 2; }
+        
+        section { margin-bottom: 100px; }
+        
+        .section-header { border-right: 4px solid var(--accent-purple); padding-right: 15px; margin-bottom: 30px; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+        .accent-text { color: var(--accent-purple); font-size: 1rem; font-weight: 700; }
+        
+        p { font-size: 1.1rem; color: #bbb; margin-bottom: 20px; text-align: justify; }
+
+        .glass-box {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px); padding: 30px; border-radius: 20px; margin-top: 30px;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+        .img-wrapper { border-radius: 15px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); width: 100%; }
+        .img-wrapper img { width: 100%; height: auto; display: block; }
+
+        .quote-section {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://upload.wikimedia.org/wikipedia/commons/a/a4/Mandelbrot_sequence_new.gif') fixed center center/cover;
+            padding: 80px 20px; text-align: center; margin: 50px 0;
+            border-top: 1px solid var(--accent-cyan); border-bottom: 1px solid var(--accent-cyan);
+        }
+        blockquote { font-size: 2rem; font-weight: 700; color: #fff; max-width: 800px; margin: 0 auto; line-height: 1.5; }
+        cite { display: block; margin-top: 20px; color: var(--accent-cyan); font-style: normal; font-size: 1.2rem; }
+        
+        .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .app-card { background: var(--bg-card); padding: 25px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); transition: 0.3s; }
+        .app-card:hover { transform: translateY(-5px); background: #1a1a20; border-color: var(--accent-cyan); }
+        .app-card i { font-size: 2rem; color: var(--accent-gold); margin-bottom: 15px; display: block; }
+        .app-card h3 { color: #fff; margin-bottom: 10px; font-size: 1.2rem; font-weight: 700; }
+        /* Style specifically for app descriptions */
+        .app-card p { font-size: 0.9rem; color: #888; margin: 0; text-align: right; line-height: 1.6; }
+
+        .placeholder-page { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; color: #555; text-align: center; padding: 20px; }
+        .placeholder-page i { font-size: 4rem; margin-bottom: 20px; opacity: 0.3; }
+        .placeholder-page h2 { font-size: 2rem; color: #fff; }
+
+        footer { background: #000; padding: 40px 20px; text-align: center; color: #555; font-size: 0.9rem; border-top: 1px solid #111; margin-top: 50px; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .section-header h2 { font-size: 1.8rem; }
+            blockquote { font-size: 1.3rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .dashboard-header h1 { font-size: 2.2rem; }
+            .quote-section { background-attachment: scroll; }
+        }
+    </style>
+</head>
+<body>
+    <!-- این دو تا دیو، همون نورهای بنفش و آبی هستن که فضا رو زنده می‌کنن -->
+    <div class="blob" style="position:fixed; top:-10%; left:-10%; width:500px; height:500px; background:#4a00e0; border-radius:50%; filter:blur(80px); opacity:0.4; z-index:-1;"></div>
+    <div class="blob" style="position:fixed; bottom:-10%; right:-10%; width:600px; height:600px; background:#00c6ff; border-radius:50%; filter:blur(80px); opacity:0.4; z-index:-1;"></div>
+
+    <!-- بقیه کدهای سایتت اینجاست... -->
+
+    <!-- FLOATING HOME BUTTON -->
+    <button class="home-btn hidden" id="homeBtn" onclick="goHome()">
+        <i class="fas fa-home"></i>
+    </button>
+
+    <!-- ================= 1. HOME PAGE (DASHBOARD) ================= -->
+    <div id="home-page">
+      <header class="dashboard-header">
+    
+    <!-- لوگو یا آیکون مینیمال بالا -->
+    <div class="header-icon-box">
+        <i class="fas fa-atom fa-spin-slow"></i>
+    </div>
+
+    <!-- تایتل اصلی: رنگ سفید با سایه فیروزه‌ای (خوانایی عالی) -->
+    <h1 class="pro-title">
+        پروژه تحقیقاتی
+        <br>
+        <span class="gradient-text">مقدمه‌ای بر اثبات</span>
+    </h1>
+    
+    <!-- دیوایدر مدرن -->
+    <div class="tech-line"></div>
+
+    <!-- بخش اسم و مشخصات (خیلی شیک) -->
+    <div class="author-box">
+        <span class="role">دانشجو:</span>
+        <span class="name">عماد فاریابی</span>
+        <span class="separator">|</span>
+        <span class="uni">دانشگاه فرهنگیان خواجه نصیر</span>
+    </div>
+
+    <style>
+        /* باکس آیکون چرخان */
+        .header-icon-box {
+            width: 60px; height: 60px; margin: 0 auto 20px;
+            background: rgba(255,255,255,0.05); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.1);
+        }
+        .fa-spin-slow { animation: fa-spin 10s infinite linear; font-size: 1.8rem; color: #00d2ff; }
+
+        /* تایتل اصلی */
+        .pro-title {
+            font-size: 3rem;
+            font-weight: 900; /* خیلی ضخیم */
+            color: #fff;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5); /* سایه مشکی برای خوانایی روی هر پس‌زمینه‌ای */
+        }
+
+        /* فقط قسمت "مقدمه‌ای بر اثبات" رنگی باشه */
+        .gradient-text {
+            background: linear-gradient(to right, #00d2ff, #0072ff); /* طیف آبی */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0, 114, 255, 0.3); /* سایه رنگی */
+            font-size: 3.8rem; /* کمی بزرگتر */
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* خط جداکننده تکنیکال */
+        .tech-line {
+            width: 100px; height: 4px;
+            background: #00d2ff;
+            margin: 0 auto 30px;
+            border-radius: 2px;
+            box-shadow: 0 0 15px #00d2ff; /* درخشش نئونی */
+        }
+
+        /* باکس اسم و مشخصات */
+        .author-box {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3); /* تیره تر */
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+        .author-box .role { color: #888; font-size: 0.9rem; margin-left: 10px; }
+        .author-box .name { color: #fff; font-weight: 700; font-size: 1.2rem; letter-spacing: 1px; }
+        .author-box .separator { margin: 0 15px; color: #444; }
+        .author-box .uni { color: #00d2ff; font-weight: 500; }
+
+        /* موبایل */
+        @media (max-width: 768px) {
+            .pro-title { font-size: 1.8rem; }
+            .gradient-text { font-size: 2.2rem; }
+            .author-box { flex-direction: column; gap: 5px; padding: 20px; border-radius: 20px; }
+            .author-box .separator { display: none; }
+        }
+    </style>
+</header>
+
+
+                  </header>
+
+      <!-- ================= NEW DASHBOARD DESIGN ================= -->
+<style>
+    /* حذف استایل‌های قدیمی تکراری اگر تداخلی ایجاد کرد */
+  /* --- استایل کارت‌های مات و مشکی (Solid Dark) --- */
+
+.project-card {
+    /* رنگ پس‌زمینه: مشکی مات (دیگه شفاف نیست) */
+    background: #0a0a0c !important; 
+    
+    /* حذف افکت شیشه‌ای */
+    backdrop-filter: none !important;
+    
+    /* حاشیه خیلی ظریف برای اینکه از پس‌زمینه جدا بشه */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    
+    /* تنظیمات ظاهری */
+    border-radius: 20px;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden; /* این باعث میشه هر خط اضافه‌ای بیرون نره */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 260px;
+    z-index: 10; /* میاد روی ذرات پس‌زمینه */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+/* حذف کامل اون خط رنگی بالا */
+.project-card::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* هاور کارت (کمی روشن‌تر میشه) */
+.project-card:hover {
+    transform: translateY(-10px);
+    background: #14141a !important; /* کمی روشن‌تر موقع هاور */
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8); /* سایه عمیق */
+}
+
+/* حرکت آیکون موقع هاور */
+.project-card:hover .p-icon-box {
+    transform: scale(1.1);
+}
+
+
+    /* استایل اختصاصی آیکون‌ها */
+    .p-icon-box {
+        width: 60px; height: 60px;
+        border-radius: 15px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.8rem; color: #fff;
+        margin-bottom: 20px;
+        transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        z-index: 2;
+    }
+    
+    /* افکت پشت آیکون (نور) */
+    .p-icon-box::after {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+        border-radius: 15px; opacity: 0.4; filter: blur(15px); z-index: -1;
+        background: inherit; /* ارث‌بری از رنگ پس‌زمینه */
+        transition: 0.4s;
+    }
+
+    /* حرکت کارت */
+    .project-card:hover .p-icon-box {
+        transform: scale(1.1) rotate(-5deg);
+    }
+    .project-card:hover .p-icon-box::after {
+        opacity: 0.8; filter: blur(20px);
+    }
+
+    /* رنگ‌بندی‌های اختصاصی (Gradients) */
+    .theme-fractal { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+    .theme-tarski  { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
+    .theme-zfc     { background: linear-gradient(135deg, #f12711, #f5af19); }
+    .theme-zeno    { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+    .theme-tree    { background: linear-gradient(135deg, #11998e, #38ef7d); }
+    .theme-cantor  { background: linear-gradient(135deg, #c471ed, #f64f59); } /* غروب آفتاب */
+    .theme-war     { background: linear-gradient(135deg, #FF512F, #DD2476); } /* قرمز تند */
+    .theme-banach  { background: linear-gradient(135deg, #ff00cc, #333399); }
+    .theme-godel   { background: linear-gradient(135deg, #00d2ff, #3a7bd5); }
+    .theme-turing  { background: linear-gradient(135deg, #a8ff78, #78ffd6); }
+
+    /* هاور کارت‌ها بر اساس تم */
+    .card-fractal:hover { border-color: #00c6ff; box-shadow: 0 10px 30px rgba(0, 198, 255, 0.2); }
+    .card-tarski:hover  { border-color: #8e2de2; box-shadow: 0 10px 30px rgba(142, 45, 226, 0.2); }
+    .card-zfc:hover     { border-color: #f5af19; box-shadow: 0 10px 30px rgba(245, 175, 25, 0.2); }
+    .card-zeno:hover    { border-color: #ff416c; box-shadow: 0 10px 30px rgba(255, 65, 108, 0.2); }
+    .card-tree:hover    { border-color: #38ef7d; box-shadow: 0 10px 30px rgba(56, 239, 125, 0.2); }
+    .card-cantor:hover  { border-color: #c471ed; box-shadow: 0 10px 30px rgba(196, 113, 237, 0.2); }
+    .card-war:hover     { border-color: #FF512F; box-shadow: 0 10px 30px rgba(255, 81, 47, 0.2); }
+    .card-banach:hover  { border-color: #ff00cc; box-shadow: 0 10px 30px rgba(255, 0, 204, 0.2); }
+    .card-godel:hover   { border-color: #3a7bd5; box-shadow: 0 10px 30px rgba(58, 123, 213, 0.2); }
+    .card-turing:hover  { border-color: #78ffd6; box-shadow: 0 10px 30px rgba(120, 255, 214, 0.2); }
+
+</style>
+
+<div class="projects-grid">
+            
+    <!-- Project 1: Fractal (Cyan/Blue) -->
+    <div class="project-card card-fractal" onclick="openProject('project1')">
+        <div class="p-icon-box theme-fractal">
+            <i class="fas fa-draw-polygon"></i>
+        </div>
+        <div>
+            <h3 class="card-title">بعد فراکتال</h3>
+            <p class="card-desc">هندسه پنهان طبیعت و فرمول‌های بازگشتی.</p>
+        </div>
+        <i class="fas fa-arrow-left card-arrow" style="color: #00c6ff;"></i>
+    </div>
+
+    <!-- Project 2: Tarski (Deep Purple) -->
+    <div class="project-card card-tarski" onclick="openProject('project2')">
+        <div class="p-icon-box theme-tarski">
+            <i class="fas fa-user-secret"></i>
+        </div>
+        <div>
+            <h3 class="card-title">راه حل تارسکی</h3>
+            <p class="card-desc">کشف حقیقت در پارادوکس دروغگو.</p>
+        </div>
+        <i class="fas fa-arrow-left card-arrow" style="color: #8e2de2;"></i>
+    </div>
+
+    <!-- Project 3: ZFC (Gold/Orange) -->
+    <div class="project-card card-zfc" onclick="openProject('project3')">
+        <div class="p-icon-box theme-zfc">
+            <i class="fas fa-cubes"></i>
+        </div>
+        <div>
+            <h3 class="card-title">اصول ZFC</h3>
+            <p class="card-desc">فونداسیون مستحکم ریاضیات مدرن.</p>
+        </div>
+        <i class="fas fa-arrow-left card-arrow" style="color: #f5af19;"></i>
+    </div>
+
+    <!-- Project 4: Zeno (Crimson Red) -->
+    <div class="project-card card-zeno" onclick="openProject('project4')">
+        <div class="p-icon-box theme-zeno">
+            <i class="fas fa-stopwatch-20"></i>
+        </div>
+        <div>
+            <h3 class="card-title">پارادوکس زنون</h3>
+            <p class="card-desc">توقف زمان در مسابقه آشیل و لاک‌پشت.</p>
+        </div>
+        <i class="fas fa-arrow-left card-arrow" style="color: #ff416c;"></i>
+    </div>
+
+    <!-- Project 5: Calkin-Wilf (Emerald Green) -->
+    <div class="project-card card-tree" onclick="openProject('project5')">
+        <div class="p-icon-box theme-tree">
+            <i class="fas fa-network-wired"></i>
+        </div>
+        <div>
+            <h3 class="card-title">درخت گویا</h3>
+            <p class="card-desc">نقشه راه تمام اعداد کسر جهان.</p>
+        </div>
+        <i class="fas fa-arrow-left card-arrow" style="color: #38ef7d;"></i>
+    </div>
+
+    <!-- Project 6: Cantor (Pastel Pink/Purple) -->
+    <div class="project-card card-cantor" onclick="openProject('project6')">
+        <div class="p-icon-box theme-cantor">
+            <i class="fas fa-stream"></i>
+        </div>
+        <div>
+            <h3 class="card-title">شمارش‌پذیری &#8474;</h3>
+            <p class="card-desc">جادوی زیگزاگی کانتور در بی‌نهایت.</p>
+        </div>
+        <i class="fas fa-arrow-left card-arrow" style="color: #c471ed;"></i>
+    </div>
+
+    <!-- Project 7: Controversy (Warning/War Red-Orange) -->
+    <div class="project-card card-war" onclick="openProject('project7')">
+        <div class="p-icon-box theme-war">
+            <i class="fas fa-bolt"></i>
+        </div>
+        <div>
+            <h3 class="card-title">جنگ کانتور</h3>
+            <p class="card-desc">شورش کرونکر علیه بی‌نهایت‌ها.</p>
+        </div>
+        <i class="fas fa-arrow-left card-arrow" style="color: #FF512F;"></i>
+    </div>
+
+    <!-- Project 8: Banach-Tarski (Neon Magenta/Cyber) -->
+    <div class="project-card card-banach" onclick="openProject('project8')">
+        <div class="p-icon-box theme-banach">
+            <i class="fas fa-clone"></i>
+        </div>
+        <div>
+            <h3 class="card-title">باناخ-تارسکی</h3>
+            <p class="card-desc">تکثیر ماده با شکستن قوانین فیزیک.</p>
+        </div>
+        <i class="fas fa-arrow-left card-arrow" style="color: #ff00cc;"></i>
+    </div>
+
+    <!-- Project 9: Gödel (Intel Blue) -->
+    <div class="project-card card-godel" onclick="openProject('project9')">
+        <div class="p-icon-box theme-godel">
+            <i class="fas fa-fingerprint"></i>
+        </div>
+        <div>
+            <h3 class="card-title">ناتمامیت گودل</h3>
+            <p class="card-desc">اثباتِ اینکه اثبات غیرممکن است!</p>
+        </div>
+        <i class="fas fa-arrow-left card-arrow" style="color: #3a7bd5;"></i>
+    </div>
+
+    <!-- Project 10: Turing (Matrix Lime) -->
+    <div class="project-card card-turing" onclick="openProject('project10')">
+        <div class="p-icon-box theme-turing">
+            <i class="fas fa-microchip"></i>
+        </div>
+        <div>
+            <h3 class="card-title">ماشین تورینگ</h3>
+            <p class="card-desc">پایان محاسبه و مسئله توقف.</p>
+        </div>
+        <i class="fas fa-arrow-left card-arrow" style="color: #78ffd6;"></i>
+    </div>
+
+</div>
+
+
+ 
+    </div>
+
+
+    <!-- ================= 2. PROJECT CONTENT PAGES ================= -->
+
+    <!-- PROJECT 1: FRACTAL (FULL CONTENT RESTORED) -->
+    <div id="project1" class="content-page">
+        <header class="hero">
+            <div class="video-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span style="color:var(--accent-cyan); letter-spacing:2px; display:block; margin-bottom:10px;">PROJECT FRACTAL</span>
+                <h1>نظم در آشوب</h1>
+                <p style="color: #ccc; max-width: 600px; margin: 0 auto;">
+                    تحقیقی جامع درباره هندسه پنهان طبیعت
+                </p>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Part 1: Definition -->
+            <section>
+                <div class="section-header">
+                    <span class="accent-text">فصل اول</span>
+                    <h2>فراکتال چیست؟</h2>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <p>
+                            تا قبل از قرن بیستم، ریاضی‌دانان با اشکال "تمیز" سروکار داشتند: دایره‌ها، مثلث‌ها و خطوط صاف. اما طبیعت صاف نیست. ابرها کره نیستند، کوه‌ها مخروط نیستند و پوست درختان صیقلی نیست.
+                        </p>
+                        <p>
+                            <strong style="color:white">فراکتال (Fractal)</strong> پاسخی به این پیچیدگی است. فراکتال یک شیء هندسی است که دارای ویژگی <strong>"خودهمانندی"</strong> است. یعنی اگر روی هر بخش آن زوم کنید، دوباره همان الگوی کلی را می‌بینید.
+                        </p>
+                        <div class="glass-box">
+                            <h4 style="color:var(--accent-cyan); margin-bottom:10px;">ویژگی‌های کلیدی:</h4>
+                            <ul style="list-style: none; padding:0; color:#bbb;">
+                                <li style="margin-bottom:10px;"><i class="fas fa-check" style="color:var(--accent-purple); margin-left:10px;"></i> خودهمانندی (Self-similarity)</li>
+                                <li style="margin-bottom:10px;"><i class="fas fa-check" style="color:var(--accent-purple); margin-left:10px;"></i> جزئیات بی‌نهایت</li>
+                                <li><i class="fas fa-check" style="color:var(--accent-purple); margin-left:10px;"></i> بعد کسری</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="img-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Von_Koch_curve.gif" alt="دانه برف کخ">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 2: History -->
+            <section>
+                <div class="section-header">
+                    <span class="accent-text">فصل دوم</span>
+                    <h2>پارادوکس خط ساحلی</h2>
+                </div>
+                <p>
+                    همه چیز با یک سوال عجیب شروع شد: <strong>"طول ساحل بریتانیا چقدر است؟"</strong>
+                </p>
+                <p>
+                    در سال ۱۹۶۷، <strong>بنوآ مندلبرو</strong> در مقاله‌ای مشهور در مجله ساینس اثبات کرد که طول ساحل یک عدد ثابت نیست! اگر با خط‌کش ماهواره‌ای اندازه بگیرید، یک عدد دارید. اگر با متر دستی اندازه بگیرید، چون وارد خلیج‌های کوچک می‌شوید، طول بیشتر می‌شود. اگر با ذره‌بین اندازه بگیرید، طول به بی‌نهایت میل می‌کند!
+                </p>
+                <p>
+                    این پارادوکس باعث شد مندلبرو واژه <em>Fractal</em> را از کلمه لاتین <em>fractus</em> (به معنی شکسته و سنگی) ابداع کند تا بتواند ابعاد بینابینی (مثلاً بعد ۱.۵) را توصیف کند.
+                </p>
+            </section>
+        </div>
+
+        <!-- Quote Parallax -->
+        <div class="quote-section">
+            <blockquote>
+                "هندسه فراکتال کاری می‌کند که شما جهان را متفاوت ببینید. ناگهان متوجه می‌شوید که شکل ابرها تصادفی نیست، بلکه از نظمی عمیق پیروی می‌کند."
+            </blockquote>
+            <cite>- بنوآ مندلبرو (پدر هندسه فراکتال)</cite>
+        </div>
+
+        <div class="container">
+            <!-- Part 3: Formula -->
+            <section>
+                <div class="section-header">
+                    <span class="accent-text">فصل سوم</span>
+                    <h2>شهود و فرمول ریاضی</h2>
+                </div>
+                <div class="glass-box" style="margin-bottom: 30px; text-align: center;">
+                    <h3 style="color: #fff; direction:ltr; font-family: monospace; font-size: 2rem;">Z<sub>n+1</sub> = Z<sub>n</sub><sup>2</sup> + C</h3>
+                    <p style="margin-top:10px;">فرمول مشهور مجموعه مندلبرو</p>
+                </div>
+                <p>
+                    شهود اصلی فراکتال <strong>"تکرار" (Iteration)</strong> است. تصور کنید یک عدد دارید، آن را در خودش ضرب می‌کنید و با عدد ثابت C جمع می‌کنید. اگر این کار را میلیون‌ها بار انجام دهید و عدد نهایی به بی‌نهایت نرود، آن نقطه بخشی از مجموعه مندلبرو است. همین قانون ساده، پیچیده‌ترین تصاویر ریاضی جهان را می‌سازد.
+                </p>
+            </section>
+
+            <!-- Part 4: Applications -->
+            <section>
+                <div class="section-header">
+                    <span class="accent-text">فصل چهارم</span>
+                    <h2>کاربردهای شگفت‌انگیز</h2>
+                </div>
+                <div class="app-grid">
+                    <!-- App 1 -->
+                    <div class="app-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>آنتن‌های فراکتالی</h3>
+                        <p>آنتن‌های داخل موبایل باید فرکانس‌های مختلف (بلوتوث، وای‌فای، GPS) را دریافت کنند. استفاده از سیم پیچ‌خورده به شکل فراکتال باعث می‌شود در فضایی کوچک، طولی بسیار زیاد جا شود.</p>
+                    </div>
+                    <!-- App 2 -->
+                    <div class="app-card">
+                        <i class="fas fa-film"></i>
+                        <h3>گرافیک کامپیوتری</h3>
+                        <p>در فیلم‌هایی مثل "جنگ ستارگان" یا بازی‌های ویدیویی، برای ساختن مناظر طبیعی، کوه‌ها و سیارات بیگانه از الگوریتم‌های فراکتالی استفاده می‌شود تا بافتی طبیعی و غیرتکراری ایجاد شود.</p>
+                    </div>
+                    <!-- App 3 -->
+                    <div class="app-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>پزشکی و آناتومی</h3>
+                        <p>ریه‌های انسان ساختاری فراکتالی دارند تا سطحی به اندازه یک زمین تنیس را در قفسه سینه جا دهند. تحلیل ناهنجاری در "بُعد فراکتالی" رگ‌های خونی تومورها به تشخیص سرطان کمک می‌کند.</p>
+                    </div>
+                    <!-- App 4 -->
+                    <div class="app-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>بازارهای مالی</h3>
+                        <p>نوسانات بازار بورس تصادفی نیستند. تحلیل‌گران از هندسه فراکتال برای یافتن الگوهای تکرارشونده در نمودارهای قیمت و پیش‌بینی ریزش‌های ناگهانی بازار استفاده می‌کنند.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+         <!-- Neon Signature Footer -->
+        <footer style="background: transparent; border: none; padding: 60px 20px 40px; position: relative; overflow: hidden;">
+            <!-- Glow Effect Background -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 100px; background: var(--accent-cyan); filter: blur(80px); opacity: 0.15; z-index: 0;"></div>
+            
+            <div style="position: relative; z-index: 1; text-align: center;">
+                <p style="font-size: 1.1rem; color: #fff; margin-bottom: 8px; font-weight: 500;">
+                    تهیه و تنظیم: <span style="color: var(--accent-cyan); font-weight: 700;">عماد فاریابی</span>
+                </p>
+                <p style="font-size: 0.9rem; color: #888; margin: 0; letter-spacing: 1px;">
+                    پروژه مقدمه‌ای بر اثبات - پاییز ۱۴۰۴
+                </p>
+            </div>
+        </footer>
+    </div> <!-- پایان دیو پروژه -->
+
+    </div>
+
+
+    <!-- ================= PROJECT 2: TARSKI'S SOLUTION (ULTIMATE EDITION) ================= -->
+    <div id="project2" class="content-page">
+        
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="video-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Logic_magnifying_glass.svg/1200px-Logic_magnifying_glass.svg.png'); background-color: #0d001a; filter: invert(1) hue-rotate(240deg) opacity(0.2);"></div>
+            <div class="hero-overlay" style="background: linear-gradient(to bottom, transparent 0%, #050507 100%);"></div>
+            <div class="hero-content">
+                <span style="color:var(--accent-purple); letter-spacing:3px; display:block; margin-bottom:15px; font-weight:bold; text-shadow: 0 0 10px rgba(157, 0, 255, 0.6);">TRUTH AND PARADOX</span>
+                <h1 style="background: linear-gradient(to right, #fff, var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">نبرد با پارادوکس</h1>
+                <p style="color: #ccc; max-width: 650px; margin: 0 auto; line-height: 1.8;">
+                    چگونه آلفرد تارسکی با ایده‌ی انقلابی "سلسله مراتب زبان"، یکی از قدیمی‌ترین معماهای منطق را برای همیشه حل کرد؟
+                </p>
+            </div>
+        </header>
+
+        <div class="container">
+            
+            <!-- Section 1: The Liar's Paradox -->
+            <section>
+                <div class="section-header" style="border-right-color: #ff5757;">
+                    <span class="accent-text" style="color: #ff5757;">صورت مسئله</span>
+                    <h2>پارادوکس دروغگو (Liar's Paradox)</h2>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <p>
+                            حدود ۲۵۰۰ سال است که این جمله ساده، خواب را از چشم فلاسفه و منطق‌دانان ربوده است:
+                        </p>
+                        <div class="glass-box" style="margin-top:0; border: 1px solid #ff5757; background: rgba(255,87,87,0.05); text-align:center;">
+                            <h3 style="color:#ff5757; font-size:1.8rem;">«این جمله دروغ است»</h3>
+                        </div>
+                        <p style="margin-top:20px;">
+                            اگر فرض کنیم جمله "راست" باشد، پس دارد حقیقت را می‌گوید که دروغ است (تناقض). اگر فرض کنیم "دروغ" باشد، پس خلافش درست است، یعنی جمله راست است (باز هم تناقض).
+                        </p>
+                    </div>
+                    
+                    <div style="display:flex; justify-content:center; align-items:center;">
+                        <i class="fas fa-sync-alt" style="font-size: 8rem; color: #ff5757; opacity: 0.2; animation: spin 8s linear infinite;"></i>
+                        <style>@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}</style>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Tarski's Ladder -->
+            <section>
+                <div class="section-header" style="border-right-color: #9d00ff;">
+                    <span class="accent-text" style="color: #9d00ff;">راه حل انقلابی</span>
+                    <h2>نردبان زبان (Language Hierarchy)</h2>
+                </div>
+                <p>
+                    تارسکی متوجه شد مشکل از "خود-ارجاعی" (Self-reference) است. یک زبان نمی‌تواند درباره "صدق" خودش صحبت کند. راه حل او، ساختن یک نردبان بی‌نهایت از زبان‌ها بود:
+                </p>
+
+                <!-- Language Ladder Visualization -->
+                <div style="margin-top:40px; display:flex; flex-direction:column; gap:20px;">
+                    
+                    <!-- Level 1: Metalanguage -->
+                    <div class="glass-box" style="border-color: rgba(157, 0, 255, 0.4);">
+                        <div style="display:flex; align-items:flex-start; gap:20px;">
+                            <i class="fas fa-layer-group" style="color:var(--accent-purple); font-size:2rem; margin-top:5px;"></i>
+                            <div>
+                                <h3 style="color:#fff;">سطح ۱: فرازبان (Metalanguage)</h3>
+                                <p style="margin-bottom:0; color:#aaa;">زبانی که درباره زبان زیرین خود قضاوت می‌کند. کلمات "راست" و "دروغ" فقط در اینجا معنا دارند.</p>
+                                <p style="background:rgba(255,255,255,0.05); padding:10px; border-radius:5px; margin-top:10px; font-size:1rem;">
+                                    <strong>مثال:</strong> "جمله 'برف سفید است' در زبان فارسی، <span style="color:var(--accent-purple);">صحیح</span> است."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Arrow Down -->
+                    <div style="text-align:center; font-size:2rem; color:var(--accent-purple); opacity:0.5;">↓</div>
+
+                    <!-- Level 0: Object Language -->
+                    <div class="glass-box" style="border-color: rgba(0, 210, 255, 0.4);">
+                        <div style="display:flex; align-items:flex-start; gap:20px;">
+                             <i class="fas fa-cube" style="color:var(--accent-cyan); font-size:2rem; margin-top:5px;"></i>
+                            <div>
+                                <h3 style="color:#fff;">سطح ۰: زبان شیء (Object Language)</h3>
+                                <p style="margin-bottom:0; color:#aaa;">زبانی که فقط درباره دنیای فیزیکی و اشیاء صحبت می‌کند، نه درباره خودش.</p>
+                                <p style="background:rgba(255,255,255,0.05); padding:10px; border-radius:5px; margin-top:10px; font-size:1rem;">
+                                     <strong>مثال:</strong> "برف سفید است."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section 3: Convention T -->
+            <section>
+                <div class="section-header" style="border-right-color: #ffd700;">
+                    <span class="accent-text" style="color: #ffd700;">قلب نظریه</span>
+                    <h2>قرارداد T (Convention T)</h2>
+                </div>
+                <p>
+                    تارسکی یک شرط اساسی برای "صدق" تعریف کرد. او گفت یک نظریه صدق، زمانی کافی است که بتواند برای هر جمله X در زبان شیء، جمله‌ای به شکل زیر تولید کند:
+                </p>
+                <div class="glass-box" style="text-align:center; border:1px solid #ffd700;">
+                    <h3 style="font-family: 'Times New Roman', serif; color: #ffd700; font-size:1.5rem; direction:ltr;">
+                        X is true if and only if P
+                    </h3>
+                    <p style="margin-top:15px; color:#ccc;">
+                        که در آن X نام جمله است (مثلاً "جمله شماره ۵") و P خود جمله است (مثلاً "برف سفید است").
+                    </p>
+                </div>
+                <p style="margin-top:20px;">
+                    با این روش، جمله پارادوکسیکال "این جمله دروغ است" حتی نمی‌تواند در چارچوب زبان خوش‌تعریف تارسکی بیان شود، چون کلمه "دروغ" را برای خودش به کار برده و قانون نردبان را نقض کرده است.
+                </p>
+            </section>
+        </div>
+
+             <!-- Neon Signature Footer -->
+        <footer style="background: transparent; border: none; padding: 60px 20px 40px; position: relative; overflow: hidden;">
+            <!-- Glow Effect Background -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 100px; background: var(--accent-cyan); filter: blur(80px); opacity: 0.15; z-index: 0;"></div>
+            
+            <div style="position: relative; z-index: 1; text-align: center;">
+                <p style="font-size: 1.1rem; color: #fff; margin-bottom: 8px; font-weight: 500;">
+                    تهیه و تنظیم: <span style="color: var(--accent-cyan); font-weight: 700;">عماد فاریابی</span>
+                </p>
+                <p style="font-size: 0.9rem; color: #888; margin: 0; letter-spacing: 1px;">
+                    پروژه مقدمه‌ای بر اثبات - پاییز ۱۴۰۴
+                </p>
+            </div>
+        </footer>
+    </div> <!-- پایان دیو پروژه -->
+
+    </div>
+
+
+       <!-- PROJECT 3: ZERMELO-FRAENKEL AXIOMS -->
+    <div id="project3" class="content-page">
+        
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="video-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Venn_diagram_of_intersection.svg/1200px-Venn_diagram_of_intersection.svg.png'); background-color: #000; filter: invert(1) opacity(0.3);"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span style="color:var(--accent-gold); letter-spacing:2px; display:block; margin-bottom:10px;">ZFC SET THEORY</span>
+                <h1>اصول زرملو-فرانکل</h1>
+                <p style="color: #ccc; max-width: 600px; margin: 0 auto;">
+                    ۱۰ قانون بنیادی که فونداسیون تمام ریاضیات مدرن را تشکیل می‌دهند.
+                </p>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Intro -->
+            <section>
+                <div class="section-header">
+                    <span class="accent-text">مقدمه</span>
+                    <h2>چرا به اصول نیاز داریم؟</h2>
+                </div>
+                <p>
+                    بعد از اینکه پارادوکس‌های راسل، ریاضیات را به لرزه درآورد، ریاضیدانان فهمیدند نمی‌توانند همینطوری "دیمی" مجموعه بسازند! ارنست زرملو و آبراهام فرانکل، سیستمی از ۱۰ اصل موضوعه (Axiom) طراحی کردند تا جلوی تناقض‌ها را بگیرند. این سیستم که به <strong>ZFC</strong> معروف است، زبان استاندارد ریاضیات امروز است.
+                </p>
+            </section>
+
+            <!-- 10 Axioms Grid -->
+            <section>
+                <div class="section-header">
+                    <span class="accent-text">قوانین دهگانه</span>
+                    <h2>اصول موضوعه ZFC</h2>
+                </div>
+                
+                <!-- Custom Grid for Axioms -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    
+                    <!-- Axiom 1 -->
+                    <div class="glass-box" style="margin-top:0; padding:25px; border-left: 3px solid var(--accent-cyan);">
+                        <div style="font-family: monospace; color:var(--accent-cyan); font-size:1.1rem; margin-bottom:10px;">A = B ⟺ ∀x(x∈A ⟷ x∈B)</div>
+                        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:10px;">۱. اصل گسترش (Extensionality)</h3>
+                        <p style="font-size:0.9rem; margin:0;">دو مجموعه برابرند، اگر و تنها اگر اعضای یکسانی داشته باشند. ظاهر و ترتیب مهم نیست.</p>
+                    </div>
+
+                    <!-- Axiom 2 -->
+                    <div class="glass-box" style="margin-top:0; padding:25px; border-left: 3px solid var(--accent-purple);">
+                        <div style="font-family: monospace; color:var(--accent-purple); font-size:1.1rem; margin-bottom:10px;">∃∅ ∀x (x ∉ ∅)</div>
+                        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:10px;">۲. اصل مجموعه تهی (Empty Set)</h3>
+                        <p style="font-size:0.9rem; margin:0;">مجموعه‌ای وجود دارد که هیچ عضوی ندارد. این آجر اول ساختمان ریاضیات است.</p>
+                    </div>
+
+                    <!-- Axiom 3 -->
+                    <div class="glass-box" style="margin-top:0; padding:25px; border-left: 3px solid var(--accent-gold);">
+                        <div style="font-family: monospace; color:var(--accent-gold); font-size:1.1rem; margin-bottom:10px;">∀x∀y ∃z (x∈z ∧ y∈z)</div>
+                        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:10px;">۳. اصل زوج‌سازی (Pairing)</h3>
+                        <p style="font-size:0.9rem; margin:0;">اگر دو مجموعه داشته باشیم، می‌توانیم مجموعه‌ای بسازیم که فقط شامل آن دو باشد.</p>
+                    </div>
+
+                    <!-- Axiom 4 -->
+                    <div class="glass-box" style="margin-top:0; padding:25px; border-left: 3px solid #ff5757;">
+                        <div style="font-family: monospace; color:#ff5757; font-size:1.1rem; margin-bottom:10px;">∪A = {x : ∃b(b∈A ∧ x∈b)}</div>
+                        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:10px;">۴. اصل اجتماع (Union)</h3>
+                        <p style="font-size:0.9rem; margin:0;">می‌توان اعضای مجموعه‌های مختلف را در یک مجموعه واحد جمع کرد.</p>
+                    </div>
+
+                    <!-- Axiom 5 -->
+                    <div class="glass-box" style="margin-top:0; padding:25px; border-left: 3px solid #57ff89;">
+                        <div style="font-family: monospace; color:#57ff89; font-size:1.1rem; margin-bottom:10px;">∃ω (∅∈ω ∧ ∀x(x∈ω → x∪{x}∈ω))</div>
+                        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:10px;">۵. اصل بی‌نهایت (Infinity)</h3>
+                        <p style="font-size:0.9rem; margin:0;">حداقل یک مجموعه نامتناهی وجود دارد (این اصل اعداد طبیعی را می‌سازد).</p>
+                    </div>
+
+                    <!-- Axiom 6 -->
+                    <div class="glass-box" style="margin-top:0; padding:25px; border-left: 3px solid var(--accent-cyan);">
+                        <div style="font-family: monospace; color:var(--accent-cyan); font-size:1.1rem; margin-bottom:10px;">∀x ∃y ∀z (z∈y ⟷ z∈x ∧ P(z))</div>
+                        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:10px;">۶. اصل تصریح (Specification)</h3>
+                        <p style="font-size:0.9rem; margin:0;">می‌توان زیرمجموعه‌ای از یک مجموعه را با یک ویژگی خاص جدا کرد (بدون ایجاد پارادوکس).</p>
+                    </div>
+
+                    <!-- Axiom 7 -->
+                    <div class="glass-box" style="margin-top:0; padding:25px; border-left: 3px solid var(--accent-purple);">
+                        <div style="font-family: monospace; color:var(--accent-purple); font-size:1.1rem; margin-bottom:10px;">Im(f) is a Set</div>
+                        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:10px;">۷. اصل جایگزینی (Replacement)</h3>
+                        <p style="font-size:0.9rem; margin:0;">اگر روی اعضای یک مجموعه تابعی اعمال کنیم، خروجی‌ها هم یک مجموعه تشکیل می‌دهند.</p>
+                    </div>
+
+                    <!-- Axiom 8 -->
+                    <div class="glass-box" style="margin-top:0; padding:25px; border-left: 3px solid var(--accent-gold);">
+                        <div style="font-family: monospace; color:var(--accent-gold); font-size:1.1rem; margin-bottom:10px;">P(A) = {x : x ⊆ A}</div>
+                        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:10px;">۸. مجموعه توانی (Power Set)</h3>
+                        <p style="font-size:0.9rem; margin:0;">برای هر مجموعه، مجموعه‌ای از تمام زیرمجموعه‌هایش وجود دارد.</p>
+                    </div>
+
+                    <!-- Axiom 9 -->
+                    <div class="glass-box" style="margin-top:0; padding:25px; border-left: 3px solid #ff5757;">
+                        <div style="font-family: monospace; color:#ff5757; font-size:1.1rem; margin-bottom:10px;">∀x≠∅ ∃y∈x (x∩y = ∅)</div>
+                        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:10px;">۹. اصل نظم (Regularity)</h3>
+                        <p style="font-size:0.9rem; margin:0;">هیچ مجموعه‌ای نمی‌تواند عضو خودش باشد. (جلوگیری از دورهای بی‌پایان).</p>
+                    </div>
+                    
+                    <!-- Axiom 10 -->
+                    <div class="glass-box" style="margin-top:0; padding:25px; border-left: 3px solid #57ff89;">
+                        <div style="font-family: monospace; color:#57ff89; font-size:1.1rem; margin-bottom:10px;">AC: Choice Function ∃</div>
+                        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:10px;">۱۰. اصل انتخاب (Choice)</h3>
+                        <p style="font-size:0.9rem; margin:0;">جنجالی‌ترین اصل! می‌توان از بین تعدادی سبد غیرخالی، از هر کدام یک سیب برداشت، حتی اگر قانونی برای انتخاب نداشته باشیم.</p>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+         <!-- Neon Signature Footer -->
+        <footer style="background: transparent; border: none; padding: 60px 20px 40px; position: relative; overflow: hidden;">
+            <!-- Glow Effect Background -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 100px; background: var(--accent-cyan); filter: blur(80px); opacity: 0.15; z-index: 0;"></div>
+            
+            <div style="position: relative; z-index: 1; text-align: center;">
+                <p style="font-size: 1.1rem; color: #fff; margin-bottom: 8px; font-weight: 500;">
+                    تهیه و تنظیم: <span style="color: var(--accent-cyan); font-weight: 700;">عماد فاریابی</span>
+                </p>
+                <p style="font-size: 0.9rem; color: #888; margin: 0; letter-spacing: 1px;">
+                    پروژه مقدمه‌ای بر اثبات - پاییز ۱۴۰۴
+                </p>
+            </div>
+        </footer>
+    </div> <!-- پایان دیو پروژه -->
+
+    </div>
+
+    <!-- ================= PROJECT 4: ZENO'S PARADOX (FULL GRAPHIC) ================= -->
+    <div id="project4" class="content-page">
+        
+        <!-- Hero Section with Glitch Vibe -->
+        <header class="hero">
+            <div class="video-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/ed/Zeno_of_Elea_Tibaldi_or_Carducho_Escorial.jpg'); background-color: #000; filter: grayscale(100%) contrast(1.2) brightness(0.4);"></div>
+            <div class="hero-overlay" style="background: radial-gradient(circle, transparent 30%, #050507 90%);"></div>
+            <div class="hero-content">
+                <span style="color:#ff5757; letter-spacing:4px; display:block; margin-bottom:15px; font-weight:900; text-shadow: 0 0 10px rgba(255, 87, 87, 0.5);">ERROR 404: MOTION NOT FOUND</span>
+                <h1>پارادوکس زنون</h1>
+                <p style="color: #ccc; max-width: 600px; margin: 0 auto; line-height: 1.8;">
+                    چگونه یک فیلسوف یونانی ۲۵۰۰ سال پیش ثابت کرد که حرکت غیرممکن است؟ و چرا ریاضیات مدرن بالاخره مچ او را گرفت؟
+                </p>
+            </div>
+        </header>
+
+        <div class="container">
+            
+            <!-- Section 1: The Story -->
+            <section>
+                <div class="section-header" style="border-right-color: #ff5757;">
+                    <span class="accent-text" style="color: #ff5757;">سناریوی محال</span>
+                    <h2>آشیل و لاک‌پشت</h2>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <p>
+                            زنون (Zeno)، فیلسوف مکتب الئا، داستانی عجیب تعریف می‌کند: <strong>آشیل</strong> (سریع‌ترین دونده اساطیر) می‌خواهد با یک <strong>لاک‌پشت</strong> مسابقه دهد.
+                        </p>
+                        <p>
+                            چون آشیل ۱۰ برابر سریع‌تر است، جوانمردانه اجازه می‌دهد لاک‌پشت <strong style="color:#ff5757;">۱۰۰ متر جلوتر</strong> مسابقه را شروع کند. سوت مسابقه زده می‌شود و آشیل مثل باد می‌دود. اما...
+                        </p>
+                        <div class="glass-box" style="margin-top:20px; border-right: 4px solid #ff5757; padding: 20px; background: rgba(255, 87, 87, 0.05);">
+                            <h4 style="color:#fff; margin-bottom:10px;">استدلال زنون:</h4>
+                            <p style="font-size:0.95rem; margin:0; color:#ddd;">
+                                "وقتی آشیل ۱۰۰ متر را می‌دود تا به نقطه شروع لاک‌پشت برسد، لاک‌پشت بیکار ننشسته و ۱۰ متر جلو رفته است. وقتی آشیل آن ۱۰ متر را می‌دود، لاک‌پشت ۱ متر جلو رفته. این ماجرا تا ابد ادامه دارد و آشیل هرگز نمی‌رسد!"
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Representation of the Race -->
+                    <div class="img-wrapper" style="background: linear-gradient(135deg, #111, #1a1a1a); padding: 40px; text-align: center; position:relative; overflow:hidden;">
+                        <!-- Custom Graphics -->
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; position:relative; z-index:2;">
+                            <div style="text-align:center;">
+                                <i class="fas fa-running" style="font-size:3rem; color:var(--accent-cyan); text-shadow: 0 0 15px var(--accent-cyan);"></i>
+                                <div style="margin-top:10px; font-size:0.8rem; color:#888;">ACHILLES</div>
+                            </div>
+                            <div style="flex-grow:1; height:2px; background:#333; margin:0 20px; position:relative;">
+                                <div style="position:absolute; top:-10px; right:0; font-size:1.5rem; color:#555;">➜</div>
+                            </div>
+                            <div style="text-align:center;">
+                                <i class="fas fa-walking" style="font-size:2.5rem; color:var(--accent-gold); text-shadow: 0 0 15px var(--accent-gold);"></i>
+                                <div style="margin-top:10px; font-size:0.8rem; color:#888;">TORTOISE</div>
+                            </div>
+                        </div>
+
+                        <!-- Steps Data -->
+                        <div style="background:rgba(0,0,0,0.5); border-radius:10px; padding:15px; font-family:monospace; color:#bbb; text-align:left; font-size:0.9rem;">
+                            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #333; padding-bottom:5px; margin-bottom:5px;">
+                                <span>Step 1:</span> <span style="color:#ff5757;">100 m</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #333; padding-bottom:5px; margin-bottom:5px;">
+                                <span>Step 2:</span> <span style="color:#ff5757;">10 m</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #333; padding-bottom:5px; margin-bottom:5px;">
+                                <span>Step 3:</span> <span style="color:#ff5757;">1 m</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; padding-bottom:5px;">
+                                <span>Step ∞:</span> <span style="color:#ff5757;">...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: The Solution -->
+            <section>
+                <div class="section-header">
+                    <span class="accent-text">پاسخ ریاضیات</span>
+                    <h2>جادوی "حد" و سری‌های هندسی</h2>
+                </div>
+                <p>
+                    مشکل استدلال زنون این بود که فکر می‌کرد <strong>"جمعِ تعداد بی‌نهایت عدد، حتماً بی‌نهایت می‌شود"</strong>. اما ریاضیات مدرن (حساب دیفرانسیل) نشان می‌دهد که اینطور نیست.
+                </p>
+                <p>
+                    ما با یک <strong>سری هندسی همگرا</strong> روبرو هستیم. گرچه تعداد مراحل بی‌نهایت است، اما چون هر قدم به سرعت کوچکتر می‌شود (یک دهم قبلی)، مجموع کل مسافت روی یک عدد خاص "قفل" می‌شود.
+                </p>
+
+                <!-- Math Formula Box (Pure HTML) -->
+                <div class="glass-box" style="text-align:center; position:relative; overflow:hidden; border: 1px solid var(--accent-cyan);">
+                    <div style="position:absolute; top:-50px; right:-50px; width:150px; height:150px; background:var(--accent-cyan); filter:blur(90px); opacity:0.15;"></div>
+                    
+                    <h3 style="color:#fff; margin-bottom:30px;">محاسبه لحظه سبقت:</h3>
+                    
+                    <!-- Beautiful HTML Math -->
+                    <div style="direction:ltr; font-family:'Times New Roman', serif; font-size:1.8rem; color:var(--accent-cyan); margin: 20px 0; display:flex; align-items:center; justify-content:center; gap:15px; flex-wrap: wrap;">
+                        <span>S = </span>
+                        <span>100 + 10 + 1 + ... = </span>
+                        <!-- Fraction HTML Structure -->
+                        <div style="display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:1.5rem;">
+                            <span style="border-bottom: 2px solid var(--accent-cyan); padding:0 10px; display:block;">100</span>
+                            <span style="display:block; padding-top:2px;">1 - 0.1</span>
+                        </div>
+                        <span> = </span>
+                        <span style="color:var(--accent-gold); font-weight:bold; font-size:2.2rem; text-shadow:0 0 20px rgba(255, 215, 0, 0.4);">111.11...</span>
+                    </div>
+
+                    <p style="margin-top:30px; color:#eee; background:rgba(255,255,255,0.05); display:inline-block; padding:10px 20px; border-radius:50px;">
+                        <strong>نتیجه نهایی:</strong> آشیل دقیقاً در متر صد و یازدهم و یازده سانتیمتر، از لاک‌پشت رد می‌شود!
+                    </p>
+                </div>
+            </section>
+        </div>
+
+         <!-- Neon Signature Footer -->
+        <footer style="background: transparent; border: none; padding: 60px 20px 40px; position: relative; overflow: hidden;">
+            <!-- Glow Effect Background -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 100px; background: var(--accent-cyan); filter: blur(80px); opacity: 0.15; z-index: 0;"></div>
+            
+            <div style="position: relative; z-index: 1; text-align: center;">
+                <p style="font-size: 1.1rem; color: #fff; margin-bottom: 8px; font-weight: 500;">
+                    تهیه و تنظیم: <span style="color: var(--accent-cyan); font-weight: 700;">عماد فاریابی</span>
+                </p>
+                <p style="font-size: 0.9rem; color: #888; margin: 0; letter-spacing: 1px;">
+                    پروژه مقدمه‌ای بر اثبات - پاییز ۱۴۰۴
+                </p>
+            </div>
+        </footer>
+    </div> <!-- پایان دیو پروژه -->
+
+    </div>
+
+     <!-- ================= PROJECT 5: CALKIN-WILF (FIXED MATH DISPLAY) ================= -->
+    <div id="project5" class="content-page">
+        
+        <!-- Hero Section -->
+        <header class="hero">
+        <div class="video-bg" style="background-color: #000; background-image: none;"></div>
+
+            <div class="hero-content">
+                <span style="color:#00ff9d; letter-spacing:3px; display:block; margin-bottom:15px; font-weight:bold; text-shadow: 0 0 10px rgba(0, 255, 157, 0.6);">THE RATIONAL MATRIX</span>
+                <h1>درخت کالکین-ویلف</h1>
+                <p style="color: #ccc; max-width: 650px; margin: 0 auto; line-height: 1.8;">
+                    چگونه می‌توان تمام اعداد گویای جهان را در یک صف مرتب کرد؟ الگوریتمی زیبا که هرج‌ومرج کسرها را به نظم تبدیل می‌کند.
+                </p>
+            </div>
+        </header>
+
+        <div class="container">
+            
+            <!-- Section 1: The Structure -->
+            <section>
+                <div class="section-header" style="border-right-color: #00ff9d;">
+                    <span class="accent-text" style="color: #00ff9d;">معماری سیستم</span>
+                    <h2>ساختار درخت دودویی</h2>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <p>
+                            درخت کالکین-ویلف یک ویژگی جادویی دارد: <strong>هر عدد گویای مثبت (کسر) دقیقاً یک بار در آن ظاهر می‌شود.</strong> بدون تکرار و بدون جا افتادن!
+                        </p>
+                        <p>
+                            قوانین تولید بسیار ساده‌اند. اگر گره‌ای مقدار <strong>a/b</strong> داشته باشد:
+                        </p>
+                        <div style="background:rgba(0, 255, 157, 0.05); border-right:3px solid #00ff9d; padding:15px; border-radius:10px; margin-top:15px;">
+                            <ul style="list-style:none; padding:0; color:#ddd; margin:0;">
+                                <li style="margin-bottom:10px;">⬅️ <strong>فرزند چپ:</strong> مخرج را با صورت جمع کن <br><span style="color:#00ff9d; font-family:monospace; font-size:1.1rem;">a / (a+b)</span></li>
+                                <li>➡️ <strong>فرزند راست:</strong> صورت را با مخرج جمع کن <br><span style="color:#00ff9d; font-family:monospace; font-size:1.1rem;">(a+b) / b</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Advanced CSS Tree Visualization -->
+                    <div class="glass-box" style="margin-top:0; display:flex; flex-direction:column; align-items:center; border:1px solid rgba(0, 255, 157, 0.2); box-shadow: 0 0 30px rgba(0, 255, 157, 0.05);">
+                        <!-- Level 1 -->
+                        <div style="background:#00ff9d; color:#000; padding:8px 25px; border-radius:50px; font-weight:900; box-shadow: 0 0 15px #00ff9d;">1/1</div>
+                        
+                        <!-- Connector L1-L2 -->
+                        <div style="display:flex; width:160px; justify-content:space-between; height:20px; align-items:flex-end;">
+                            <div style="width:50%; border-right:2px solid #555; height:100%; transform: skewX(30deg);"></div>
+                            <div style="width:50%; border-left:2px solid #555; height:100%; transform: skewX(-30deg);"></div>
+                        </div>
+
+                        <!-- Level 2 -->
+                        <div style="display:flex; gap:80px; margin-top:0;">
+                            <div style="background:#111; color:#00ff9d; padding:5px 15px; border:1px solid #00ff9d; border-radius:8px;">1/2</div>
+                            <div style="background:#111; color:#00ff9d; padding:5px 15px; border:1px solid #00ff9d; border-radius:8px;">2/1</div>
+                        </div>
+
+                         <!-- Connector L2-L3 -->
+                         <div style="display:flex; gap:60px; margin-top:5px;">
+                             <div style="display:flex; width:60px; justify-content:space-between; height:15px;">
+                                <div style="width:50%; border-right:1px solid #444; height:100%; transform: skewX(20deg);"></div>
+                                <div style="width:50%; border-left:1px solid #444; height:100%; transform: skewX(-20deg);"></div>
+                             </div>
+                             <div style="display:flex; width:60px; justify-content:space-between; height:15px;">
+                                <div style="width:50%; border-right:1px solid #444; height:100%; transform: skewX(20deg);"></div>
+                                <div style="width:50%; border-left:1px solid #444; height:100%; transform: skewX(-20deg);"></div>
+                             </div>
+                        </div>
+
+                        <!-- Level 3 -->
+                        <div style="display:flex; gap:15px; margin-top:0; font-size:0.8rem; opacity:0.7;">
+                            <span>1/3</span> <span>3/2</span>
+                            <span style="width:20px;"></span>
+                            <span>2/3</span> <span>3/1</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Stern's Diatomic Series -->
+            <section>
+                <div class="section-header" style="border-right-color: #00ff9d;">
+                    <span class="accent-text" style="color: #00ff9d;">قلب تپنده ریاضی</span>
+                    <h2>دنباله استرن (Stern's Diatomic Series)</h2>
+                </div>
+                <p>
+                    این درخت فقط یک نقاشی نیست! اگر صورت کسرها را پشت سر هم بنویسیم، به یک دنباله عددی شگفت‌انگیز می‌رسیم که به <strong>دنباله هم‌جوشی (Fusible)</strong> معروف است:
+                </p>
+                
+                <!-- Data Stream Visual -->
+                <div style="background: #000; border: 1px solid #333; padding: 20px; border-radius: 10px; overflow-x: auto; white-space: nowrap; font-family: monospace; font-size: 1.2rem; color: #00ff9d; box-shadow: inset 0 0 20px rgba(0,0,0,0.8); margin-bottom: 30px;">
+                    1, 1, 2, 1, 3, 2, 3, 1, 4, 3, 5, 2, 5, 3, 4, ...
+                </div>
+
+                <div class="glass-box" style="position:relative; overflow:hidden;">
+                    <div style="position:absolute; top:0; left:0; width:5px; height:100%; background:#00ff9d;"></div>
+                    <p>
+                        این دنباله <span style="font-family:'Times New Roman'; font-style:italic; color:#00ff9d; font-size:1.2rem;">b(n)</span> نام دارد و خاصیت جالبی دارد: تعداد راه‌هایی است که می‌توان عدد <span style="font-family:'Times New Roman'; font-style:italic;">n</span> را به صورت مجموع توان‌های عدد ۲ نوشت (به طوری که هر توان حداکثر دو بار استفاده شود).
+                    </p>
+                    <p style="margin-bottom:0;">
+                        این یعنی ساختار اعداد گویا مستقیماً به سیستم باینری (مبنای ۲) متصل است!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 3: The Formula -->
+            <section>
+                <div class="section-header" style="border-right-color: #00ff9d;">
+                    <span class="accent-text" style="color: #00ff9d;">تابع نهایی</span>
+                    <h2>محاسبه مستقیم</h2>
+                </div>
+                <p>
+                    آیا می‌خواهید بدانید <strong>هزارمین</strong> عدد گویا چیست؟ بدون اینکه کل درخت را بکشید؟ کالکین و ویلف این فرمول را به ما دادند:
+                </p>
+
+                <div class="glass-box" style="text-align:center; border-color:#00ff9d;">
+                    <!-- Math Display -->
+                    <div style="direction:ltr; font-family:'Times New Roman', serif; font-size:2rem; color:#fff; margin: 20px 0; display:flex; align-items:center; justify-content:center; gap:15px;">
+                        <span>q(n) = </span>
+                        <div style="display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle;">
+                            <span style="border-bottom: 2px solid #00ff9d; padding:0 10px; display:block; color:#00ff9d;">b(n)</span>
+                            <span style="display:block; padding-top:5px; color:#00ff9d;">b(n+1)</span>
+                        </div>
+                    </div>
+                    
+                    <p style="font-size:0.9rem; color:#888; margin-top:20px;">
+                        کافیست مقدار <span style="font-family:'Times New Roman'; font-style:italic; color:#00ff9d;">b(n)</span> و <span style="font-family:'Times New Roman'; font-style:italic; color:#00ff9d;">b(n+1)</span> را محاسبه کنید تا دقیقاً بدانید nامین عدد گویا چیست.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+         <!-- Neon Signature Footer -->
+        <footer style="background: transparent; border: none; padding: 60px 20px 40px; position: relative; overflow: hidden;">
+            <!-- Glow Effect Background -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 100px; background: var(--accent-cyan); filter: blur(80px); opacity: 0.15; z-index: 0;"></div>
+            
+            <div style="position: relative; z-index: 1; text-align: center;">
+                <p style="font-size: 1.1rem; color: #fff; margin-bottom: 8px; font-weight: 500;">
+                    تهیه و تنظیم: <span style="color: var(--accent-cyan); font-weight: 700;">عماد فاریابی</span>
+                </p>
+                <p style="font-size: 0.9rem; color: #888; margin: 0; letter-spacing: 1px;">
+                    پروژه مقدمه‌ای بر اثبات - پاییز ۱۴۰۴
+                </p>
+            </div>
+        </footer>
+    </div> <!-- پایان دیو پروژه -->
+
+    </div>
+
+      <!-- ================= PROJECT 6: CANTOR (FIXED SYMBOLS) ================= -->
+    <div id="project6" class="content-page">
+        
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="video-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Cantor_set_in_seven_iterations.svg/1200px-Cantor_set_in_seven_iterations.svg.png'); background-color: #0d001a; filter: invert(1) hue-rotate(260deg) opacity(0.3);"></div>
+            <div class="hero-overlay" style="background: linear-gradient(to bottom, transparent 0%, #050507 100%);"></div>
+            <div class="hero-content">
+                <span style="color:#ffd700; letter-spacing:4px; display:block; margin-bottom:15px; font-weight:900; text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);">PROJECT INFINITY</span>
+                <!-- Fixed Title Symbol -->
+                <h1 style="background: linear-gradient(to right, #fff, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    شمارش‌پذیری &#8474;
+                </h1>
+                <p style="color: #ccc; max-width: 700px; margin: 0 auto; line-height: 1.8; font-size: 1.1rem;">
+                    چگونه گئورگ کانتور با یک "حرکت زیگزاگی" ساده، بزرگترین معمای بی‌نهایت‌ها را حل کرد؟ اثبات هم‌ارزی اعداد طبیعی و گویا.
+                </p>
+            </div>
+        </header>
+
+        <div class="container">
+            
+            <!-- Section 1 -->
+            <section>
+                <div class="section-header" style="border-right-color: #ffd700;">
+                    <span class="accent-text" style="color: #ffd700;">تضاد شهودی</span>
+                    <h2>آیا کل از جزء بزرگتر است؟</h2>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <p>
+                            عقل سلیم می‌گوید: "چون اعداد طبیعی (&#8469;) زیرمجموعه‌ی اعداد گویا (&#8474;) هستند، پس حتماً تعداد اعداد گویا بیشتر است."
+                        </p>
+                        <p>
+                            اما کانتور ثابت کرد که اگر بتوانید اعضای یک مجموعه نامتناهی را در یک صف بچینید، اندازه آن با اعداد طبیعی <strong>برابر</strong> است.
+                        </p>
+                    </div>
+                    
+                    <div class="glass-box" style="margin:0; text-align:center; border:1px solid rgba(255, 215, 0, 0.3);">
+                        <div style="font-size:4rem; color:#ffd700; font-family:'Times New Roman'; display:inline-block; margin-bottom:10px;">&#8501;<sub>0</sub></div>
+                        <p style="color:#fff; font-weight:bold;">الف-صفر (Aleph-Null)</p>
+                        <p style="font-size:0.9rem; margin-top:5px; color:#888;">
+                            نماد اندازه مجموعه‌های شمارا (مثل &#8469; و &#8474;)
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Matrix -->
+            <section>
+                <div class="section-header" style="border-right-color: #9d00ff;">
+                    <span class="accent-text" style="color: #9d00ff;">استدلال قطری کانتور</span>
+                    <h2>ماتریس زیگزاگی</h2>
+                </div>
+                <p>
+                    راه حل کانتور، حرکت <strong>مورب</strong> است. مسیر زرد رنگ را دنبال کنید:
+                </p>
+
+                <!-- THE MATRIX VISUALIZATION -->
+                <div style="margin-top:40px; background: #0a0a0c; border: 1px solid #333; border-radius: 15px; padding: 30px; overflow-x: auto; box-shadow: inset 0 0 50px rgba(0,0,0,0.8);">
+                    
+                    <div style="display:grid; grid-template-columns: 50px repeat(5, 1fr); gap:15px; min-width:600px; text-align:center; font-family: monospace; font-size: 1.2rem;">
+                        
+                        <!-- Header Row -->
+                        <div style="color:#555;"></div>
+                        <div style="color:#9d00ff; font-weight:bold;">1</div>
+                        <div style="color:#9d00ff; font-weight:bold;">2</div>
+                        <div style="color:#9d00ff; font-weight:bold;">3</div>
+                        <div style="color:#9d00ff; font-weight:bold;">4</div>
+                        <div style="color:#9d00ff; font-weight:bold;">5...</div>
+
+                        <!-- Row 1 -->
+                        <div style="color:#9d00ff; font-weight:bold; align-self:center;">1</div>
+                        <div class="path-item start">
+                            <span style="color:#ffd700; font-weight:900;">1/1</span>
+                            <i class="fas fa-long-arrow-alt-right" style="color:#ffd700; display:block; transform: rotate(0deg); font-size:1rem;"></i>
+                        </div>
+                        <div class="path-item">
+                            <span style="color:#ffd700;">1/2</span>
+                            <i class="fas fa-long-arrow-alt-left" style="color:#ffd700; display:block; transform: rotate(-45deg); font-size:1rem;"></i>
+                        </div>
+                        <div class="path-item">1/3</div>
+                        <div class="path-item">1/4</div>
+                        <div class="path-item">...</div>
+
+                        <!-- Row 2 -->
+                        <div style="color:#9d00ff; font-weight:bold; align-self:center;">2</div>
+                        <div class="path-item">
+                            <span style="color:#ffd700;">2/1</span>
+                            <i class="fas fa-long-arrow-alt-right" style="color:#ffd700; display:block; transform: rotate(90deg); font-size:1rem;"></i>
+                        </div>
+                        <div class="path-item duplicate">2/2</div>
+                        <div class="path-item">2/3</div>
+                        <div class="path-item">2/4</div>
+                        <div class="path-item">...</div>
+
+                        <!-- Row 3 -->
+                        <div style="color:#9d00ff; font-weight:bold; align-self:center;">3</div>
+                        <div class="path-item">
+                            <span style="color:#ffd700;">3/1</span>
+                            <i class="fas fa-long-arrow-alt-right" style="color:#ffd700; display:block; transform: rotate(-45deg); font-size:1rem;"></i>
+                        </div>
+                        <div class="path-item">3/2</div>
+                        <div class="path-item duplicate">3/3</div>
+                        <div class="path-item">3/4</div>
+                        <div class="path-item">...</div>
+
+                        <!-- Row 4 -->
+                        <div style="color:#9d00ff; font-weight:bold; align-self:center;">4</div>
+                        <div class="path-item">4/1</div>
+                        <div class="path-item duplicate">4/2</div>
+                        <div class="path-item">4/3</div>
+                        <div class="path-item">4/4</div>
+                        <div class="path-item">...</div>
+
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:center; gap:30px; margin-top:20px; font-size:0.9rem;">
+                    <div style="display:flex; align-items:center;"><div style="width:15px; height:15px; background:rgba(255, 215, 0, 0.2); border:1px solid #ffd700; margin-left:10px;"></div> مسیر شمارش</div>
+                    <div style="display:flex; align-items:center;"><div style="width:15px; height:15px; background:#222; border:1px dashed #555; text-decoration:line-through; color:#555; display:flex; justify-content:center; align-items:center; margin-left:10px;">X</div> موارد تکراری</div>
+                </div>
+            </section>
+
+            <!-- Section 3: Conclusion -->
+            <section>
+                <div class="section-header" style="border-right-color: #ffd700;">
+                    <span class="accent-text" style="color: #ffd700;">اثبات ریاضی</span>
+                    <h2>تناظر یک‌به‌یک (Bijection)</h2>
+                </div>
+                <div class="glass-box" style="border: 1px solid rgba(157, 0, 255, 0.3); background: linear-gradient(135deg, rgba(157,0,255,0.05), transparent);">
+                    <p>
+                        با روش بالا، ما یک تابع ساختیم که اعداد طبیعی را دقیقاً به اعداد گویا وصل می‌کند.
+                    </p>
+                    <div style="margin-top:20px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1); text-align:center;">
+                        <span style="font-size:1.5rem; color:#fff;">نتیجه نهایی:</span>
+                        <br>
+                        <!-- Fixed Math Symbols -->
+                        <span style="font-family:'Times New Roman'; font-size:2.5rem; color:#ffd700; text-shadow:0 0 20px #9d00ff;">
+                            |&#8469;| = |&#8474;|
+                        </span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+            <!-- Neon Signature Footer -->
+        <footer style="background: transparent; border: none; padding: 60px 20px 40px; position: relative; overflow: hidden;">
+            <!-- Glow Effect Background -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 100px; background: var(--accent-cyan); filter: blur(80px); opacity: 0.15; z-index: 0;"></div>
+            
+            <div style="position: relative; z-index: 1; text-align: center;">
+                <p style="font-size: 1.1rem; color: #fff; margin-bottom: 8px; font-weight: 500;">
+                    تهیه و تنظیم: <span style="color: var(--accent-cyan); font-weight: 700;">عماد فاریابی</span>
+                </p>
+                <p style="font-size: 0.9rem; color: #888; margin: 0; letter-spacing: 1px;">
+                    پروژه مقدمه‌ای بر اثبات - پاییز ۱۴۰۴
+                </p>
+            </div>
+        </footer>
+    </div> <!-- پایان دیو پروژه -->
+
+
+        <style>
+            .path-item {
+                background: #1a1a1e; color: #555; padding: 10px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 70px; transition: 0.3s;
+            }
+            .path-item.start, .path-item:hover {
+                background: rgba(255, 215, 0, 0.1); border: 1px solid #ffd700; box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+            }
+            .path-item.duplicate { text-decoration: line-through; opacity: 0.3; background: #000; }
+        </style>
+    </div>
+     <!-- ================= PROJECT 7: THE CANTOR CONTROVERSY ================= -->
+    <div id="project7" class="content-page">
+        
+        <!-- Hero Section: Dramatic & Stormy -->
+        <header class="hero">
+            <div class="video-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/9/98/Leopold_Kronecker_1895.jpg'); background-color: #0d0000; filter: grayscale(100%) contrast(1.5) brightness(0.3) sepia(50%) hue-rotate(-50deg);"></div>
+            <div class="hero-overlay" style="background: radial-gradient(circle, transparent 20%, #050507 90%);"></div>
+            <div class="hero-content">
+                <span style="color:#ff4757; letter-spacing:4px; display:block; margin-bottom:15px; font-weight:900; text-shadow: 0 0 20px rgba(255, 71, 87, 0.6);">MATHEMATICAL WARFARE</span>
+                <h1 style="background: linear-gradient(to right, #fff, #ff4757); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    جنگ علیه کانتور
+                </h1>
+                <p style="color: #ccc; max-width: 700px; margin: 0 auto; line-height: 1.8;">
+                    "خداوند اعداد صحیح را آفرید؛ مابقی کار انسان است."<br>
+                    چرا بزرگترین ریاضیدانان قرن نوزدهم اثبات کانتور را "شارلاتان‌بازی علمی" نامیدند؟
+                </p>
+            </div>
+        </header>
+
+        <div class="container">
+            
+            <!-- Section 1: The Opposition -->
+            <section>
+                <div class="section-header" style="border-right-color: #ff4757;">
+                    <span class="accent-text" style="color: #ff4757;">دشمن شماره یک</span>
+                    <h2>لئوپولد کرونکر: کابوس کانتور</h2>
+                </div>
+                
+                <div class="grid-2">
+                    <div>
+                        <p>
+                            وقتی کانتور نظریه مجموعه‌ها را ارائه داد، انتظار تشویق داشت، اما با خشم روبرو شد. رهبر مخالفان، استاد سابقش <strong>لئوپولد کرونکر</strong> بود.
+                        </p>
+                        <p>
+                            کرونکر معتقد بود ریاضیات باید ملموس و قابل ساختن باشد. او کانتور را با القابی مثل "شارلاتان علمی"، "مرتد" و "فاسد کننده جوانان" خطاب می‌کرد!
+                        </p>
+                        <div class="glass-box" style="border-left: 3px solid #ff4757; background: rgba(255, 71, 87, 0.05);">
+                            <h4 style="color:#ff4757; margin-bottom:10px;">استدلال اصلی مخالفان:</h4>
+                            <p style="margin:0; font-size:0.95rem; color:#ddd;">
+                                "شما نمی‌توانید بگویید چیزی وجود دارد مگر اینکه بتوانید آن را <strong>بسازید</strong> (Construct). کانتور با اثبات‌هایش فقط نشان داد که نبودنِ بی‌نهایت تناقض دارد، اما خودِ بی‌نهایت را به ما نشان نداد."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Visual: The Conflict -->
+                    <div style="position: relative; height: 300px; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #08080a;">
+                        
+                        <!-- Background Grid -->
+                        <div style="position: absolute; width: 200%; height: 200%; background: radial-gradient(#333 1px, transparent 1px); background-size: 20px 20px; opacity: 0.2;"></div>
+
+                        <!-- Cantor's Infinity (Ghostly) -->
+                        <div style="position: absolute; right: 20%; color: #00d2ff; font-size: 5rem; font-family: 'Times New Roman'; opacity: 0.5; filter: blur(2px);">
+                            &#8501;
+                        </div>
+
+                        <!-- Kronecker's Wall (Blocking) -->
+                        <div style="position: absolute; width: 60%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); border-right: 2px solid #ff4757; left: 0; display: flex; align-items: center; padding: 20px;">
+                            <div style="color: #ff4757; font-family: monospace; font-size: 1.2rem; font-weight: bold; text-shadow: 0 0 10px #ff4757;">
+                                > ACCESS DENIED<br>
+                                > OBJECT NOT CONSTRUCTED<br>
+                                > ERROR: ABSTRACTION
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: The Core Flaw (Intuitionism) -->
+            <section>
+                <div class="section-header" style="border-right-color: #ff9f43;">
+                    <span class="accent-text" style="color: #ff9f43;">مکتب شهودگرایی</span>
+                    <h2>آیا "برهان خلف" معتبر است؟</h2>
+                </div>
+                <p>
+                    جدی‌ترین نقد فنی از طرف مکتب <strong>شهودگرایی (Intuitionism)</strong> به رهبری ال.ای.جی براوِر (L.E.J. Brouwer) وارد شد. آنها "قانون طرد شق ثالث" را در مجموعه‌های نامتناهی قبول نداشتند.
+                </p>
+
+                <!-- Interactive Logic Graphic (CSS) -->
+                <div class="glass-box" style="text-align: center; margin-top: 30px; border-top: 4px solid #ff9f43; position: relative;">
+                    
+                    <h3 style="color: #fff; margin-bottom: 20px;">چرا اثبات قطری کانتور از نظر براوِر مردود است؟</h3>
+                    
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 20px;">
+                        
+                        <!-- Classical Logic -->
+                        <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; flex: 1; min-width: 250px;">
+                            <h4 style="color: var(--accent-cyan);">منطق کلاسیک (کانتور)</h4>
+                            <div style="font-family: monospace; margin: 15px 0; color: #aaa;">
+                                (A) یا (خلاف A)
+                            </div>
+                            <p style="font-size: 0.85rem; color: #888;">
+                                کانتور فرض کرد "اعداد حقیقی شمارا هستند" و به تناقض رسید. پس نتیجه گرفت "شمارا نیستند".
+                            </p>
+                            <i class="fas fa-check-circle" style="color: var(--accent-cyan); font-size: 2rem; margin-top: 10px;"></i>
+                        </div>
+
+                        <!-- VS Icon -->
+                        <div style="display: flex; align-items: center; font-weight: 900; font-size: 1.5rem; color: #555;">VS</div>
+
+                        <!-- Intuitionistic Logic -->
+                        <div style="background: rgba(255, 71, 87, 0.1); padding: 20px; border-radius: 10px; border: 1px solid rgba(255, 71, 87, 0.3); flex: 1; min-width: 250px;">
+                            <h4 style="color: #ff4757;">منطق شهودگرا (براوِر)</h4>
+                            <div style="font-family: monospace; margin: 15px 0; color: #aaa;">
+                                یا ثابت کن (A)، یا بساز (خلاف A)
+                            </div>
+                            <p style="font-size: 0.85rem; color: #ffcccc;">
+                                رسیدن به تناقض کافی نیست! شما عدد جدیدی که در قطر ساخته‌اید را عملاً در دست ندارید، فقط می‌گویید "باید باشد".
+                            </p>
+                            <i class="fas fa-ban" style="color: #ff4757; font-size: 2rem; margin-top: 10px;"></i>
+                        </div>
+                    </div>
+                    
+                    <p style="background: #000; display: inline-block; padding: 5px 15px; border-radius: 5px; color: #ff9f43; font-size: 0.9rem; margin-top: 10px;">
+                        <i class="fas fa-exclamation-circle"></i> براوِر معتقد بود کانتور ریاضیات را به یک "بازی با کلمات" بی‌معنی تبدیل کرده است.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 3: The Verdict -->
+            <section>
+                <div class="section-header" style="border-right-color: #2ed573;">
+                    <span class="accent-text" style="color: #2ed573;">پیروزی نهایی</span>
+                    <h2>بهشت هیلبرت</h2>
+                </div>
+                <div class="grid-2">
+                    <div class="img-wrapper" style="border-color: #2ed573;">
+                         <!-- Custom Graphic: Hilbert's Gates -->
+                         <div style="width: 100%; height: 200px; background: linear-gradient(to bottom, #000, #112); display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                             <i class="fas fa-door-open" style="font-size: 4rem; color: #2ed573; text-shadow: 0 0 20px #2ed573; margin-bottom: 10px;"></i>
+                             <span style="color: #fff; font-weight: bold; letter-spacing: 2px;">ZFC PARADISE</span>
+                         </div>
+                    </div>
+                    <div>
+                        <p>
+                            با وجود تمام حملات، دیوید هیلبرت (بزرگترین ریاضیدان وقت) تمام‌قد پشت کانتور ایستاد. او جمله مشهوری دارد که پایان جنگ را اعلام کرد:
+                        </p>
+                        <blockquote style="font-size: 1.4rem; border-left: 4px solid #2ed573; padding-left: 20px; margin: 20px 0; color: #fff;">
+                            "هیچ‌کس نخواهد توانست ما را از بهشتی که کانتور برایمان آفریده است، بیرون کند."
+                        </blockquote>
+                        <p>
+                            امروزه اصول ZFC (که در تحقیق ۳ دیدیم) بر پایه نظریات کانتور بنا شده و ۹۹٪ ریاضیدانان آن را پذیرفته‌اند. اما شهودگرایان هنوز هم در گوشه‌ای از دنیای ریاضیات (به خصوص در علوم کامپیوتر نظری) به حیات خود ادامه می‌دهند.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Signature Footer -->
+        <footer style="background: transparent; border: none; padding: 60px 20px 40px; position: relative; overflow: hidden;">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 100px; background: #ff4757; filter: blur(80px); opacity: 0.1; z-index: 0;"></div>
+            <div style="position: relative; z-index: 1; text-align: center;">
+                <p style="font-size: 1.1rem; color: #fff; margin-bottom: 8px; font-weight: 500;">
+                    تهیه و تنظیم: <span style="color: #ff4757; font-weight: 700;">عماد فاریابی</span>
+                </p>
+                <p style="font-size: 0.9rem; color: #888; margin: 0; letter-spacing: 1px;">
+                    پروژه مقدمه‌ای بر اثبات - پاییز ۱۴۰۴
+                </p>
+            </div>
+        </footer>
+    </div>
+
+     <!-- ================= PROJECT 8: BANACH-TARSKI PARADOX ================= -->
+    <div id="project8" class="content-page">
+        
+        <!-- Hero Section: Glitchy & Surreal -->
+        <header class="hero">
+            <div class="video-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/2/2e/Banach-Tarski.png'); background-color: #1a001a; filter: hue-rotate(45deg) contrast(1.2) brightness(0.4);"></div>
+            <div class="hero-overlay" style="background: linear-gradient(to top, #050507 10%, transparent 100%);"></div>
+            
+            <!-- Glitch Effect Title -->
+            <div class="hero-content" style="position: relative;">
+                <span style="color:#ff00ff; letter-spacing:6px; display:block; margin-bottom:10px; font-weight:900; text-transform:uppercase; text-shadow: 2px 2px 0px #00ffff;">ERROR: REALITY BROKEN</span>
+                
+                <h1 style="font-size: 3.5rem; color: #fff; position: relative; display: inline-block;">
+                    پارادوکس باناخ-تارسکی
+                    <!-- Decorative Underline -->
+                    <div style="width: 100%; height: 5px; background: linear-gradient(90deg, #00ffff, #ff00ff); margin-top: 10px; box-shadow: 0 0 20px #ff00ff;"></div>
+                </h1>
+                
+                <p style="color: #ddd; max-width: 700px; margin: 20px auto; font-size: 1.2rem;">
+                    قضیه‌ای که می‌گوید: "می‌توان یک نخود را برید و از تکه‌های آن، خورشید را ساخت!"
+                </p>
+            </div>
+        </header>
+
+        <div class="container">
+            
+            <!-- Section 1: The Claim -->
+            <section>
+                <div class="section-header" style="border-right-color: #ff00ff;">
+                    <span class="accent-text" style="color: #ff00ff;">تعریف ساده</span>
+                    <h2>۱ = ۲ (غیرممکنِ ممکن)</h2>
+                </div>
+                
+                <div class="grid-2">
+                    <div>
+                        <p>
+                            تصور کنید یک پرتقال دارید. باناخ و تارسکی در سال ۱۹۲۴ ثابت کردند که می‌توان این پرتقال را به تعداد متناهی (معمولاً ۵ تکه) برید.
+                        </p>
+                        <p>
+                            سپس، بدون اینکه تکه‌ها را کِش بدهید یا تغییر شکل دهید، فقط با چرخاندن و جابجا کردن آن‌ها، می‌توانید آن‌ها را دوباره سر هم کنید و <strong>دو پرتقال کامل</strong>، دقیقاً هم‌اندازه و هم‌وزن با پرتقال اول به دست آورید!
+                        </p>
+                        
+                        <div class="glass-box" style="border: 1px solid #00ffff; box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.1);">
+                            <h4 style="color: #00ffff; margin-bottom: 10px;"><i class="fas fa-exclamation-circle"></i> چرا در واقعیت نمی‌شود؟</h4>
+                            <p style="margin:0; font-size: 0.9rem;">
+                                چون در دنیای فیزیکی، اتم‌ها اندازه دارند. اما در دنیای ریاضی، کره از "نقاط" تشکیل شده و نقاط بُعد ندارند. این تکه‌ها مثل برش کیک نیستند، بلکه مثل "غبار بی‌نهایت ریز" هستند.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CSS ANIMATION: SPHERE CLONING -->
+                    <div class="img-wrapper" style="background: #000; border: 1px solid #333; height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
+                        
+                        <!-- The Animation container -->
+                        <div class="cloning-chamber">
+                            <div class="orb orb-original"></div>
+                            <div class="orb orb-clone-1"></div>
+                            <div class="orb orb-clone-2"></div>
+                        </div>
+
+                        <style>
+                            .cloning-chamber { position: relative; width: 100px; height: 100px; }
+                            .orb {
+                                width: 80px; height: 80px; border-radius: 50%;
+                                position: absolute; top: 10px; left: 10px;
+                                background: radial-gradient(circle at 30% 30%, #fff, #ff00ff, #330033);
+                                box-shadow: 0 0 30px #ff00ff;
+                                mix-blend-mode: screen;
+                            }
+                            
+                            /* Animation Sequence */
+                            .orb-original {
+                                animation: vanish 4s infinite ease-in-out;
+                                z-index: 10;
+                            }
+                            .orb-clone-1 {
+                                opacity: 0;
+                                background: radial-gradient(circle at 30% 30%, #fff, #00ffff, #003333);
+                                box-shadow: 0 0 30px #00ffff;
+                                animation: splitLeft 4s infinite ease-in-out;
+                            }
+                            .orb-clone-2 {
+                                opacity: 0;
+                                animation: splitRight 4s infinite ease-in-out;
+                            }
+
+                            @keyframes vanish {
+                                0%, 20% { transform: scale(1); opacity: 1; }
+                                40% { transform: scale(1.2) rotate(360deg); filter: hue-rotate(90deg); opacity: 0.5; }
+                                50%, 100% { transform: scale(0); opacity: 0; }
+                            }
+                            @keyframes splitLeft {
+                                0%, 30% { transform: translateX(0) scale(0); opacity: 0; }
+                                50% { transform: translateX(-60px) scale(1); opacity: 1; }
+                                80%, 100% { transform: translateX(-60px) scale(1); opacity: 1; }
+                            }
+                            @keyframes splitRight {
+                                0%, 30% { transform: translateX(0) scale(0); opacity: 0; }
+                                50% { transform: translateX(60px) scale(1); opacity: 1; }
+                                80%, 100% { transform: translateX(60px) scale(1); opacity: 1; }
+                            }
+                        </style>
+                        <div style="position: absolute; bottom: 10px; color: #555; font-family: monospace; font-size: 0.8rem;">SIMULATION: VOLUME DUPLICATION</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: The Secret Sauce -->
+            <section>
+                <div class="section-header" style="border-right-color: #00ffff;">
+                    <span class="accent-text" style="color: #00ffff;">مواد لازم</span>
+                    <h2>اصل انتخاب و بی‌نهایت</h2>
+                </div>
+                <p>
+                    این پارادوکس از دو مفهوم کلیدی ریاضیات قدرت می‌گیرد:
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+                    
+                    <!-- Box 1: Axiom of Choice -->
+                    <div class="glass-box" style="margin: 0; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: -20px; right: -20px; font-size: 5rem; color: #00ffff; opacity: 0.1;">AC</div>
+                        <h3 style="color: #fff;">۱. اصل انتخاب (Axiom of Choice)</h3>
+                        <p style="color: #aaa; font-size: 0.9rem;">
+                            به ما اجازه می‌دهد از بین مجموعه‌های بی‌نهایت پیچیده، نقاط خاصی را "انتخاب" کنیم. بدون این اصل، نمی‌توانیم توپ را به آن ۵ تکه‌ی عجیب و غریب برش بزنیم.
+                        </p>
+                    </div>
+
+                    <!-- Box 2: Infinity Math -->
+                    <div class="glass-box" style="margin: 0; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: -20px; right: -20px; font-size: 5rem; color: #ff00ff; opacity: 0.1;">∞</div>
+                        <h3 style="color: #fff;">۲. هتل هیلبرت</h3>
+                        <p style="color: #aaa; font-size: 0.9rem;">
+                            در بی‌نهایت، "کل" با "جزء" برابر است. (مثل اعداد زوج که تعدادشان با کل اعداد طبیعی برابر است). باناخ تارسکی این ویژگی را از یک بُعد (خط) به سه بُعد (کره) می‌آورد.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: The Exploded View (Visualization) -->
+            <section>
+                <div class="section-header" style="border-right-color: #ffd700;">
+                    <span class="accent-text" style="color: #ffd700;">نحوه برش</span>
+                    <h2>مجموعه‌های اندازه‌ناپذیر</h2>
+                </div>
+                
+                <p>
+                    تکه‌های مورد نظر قیچی نمی‌خورند! آن‌ها <strong>"ابرهای نقطه‌ای"</strong> هستند. فرض کنید کره را به گروه‌هایی تقسیم می‌کنیم که بر اساس "چرخش" دسته‌بندی شده‌اند.
+                </p>
+
+                <!-- Conceptual Code Block Style -->
+                <div style="background: #101014; border-radius: 15px; padding: 25px; font-family: 'Courier New', monospace; border: 1px solid rgba(255,255,255,0.1); position: relative; margin-top: 20px;">
+                    <div style="color: #777; margin-bottom: 15px;">// The decomposition Logic</div>
+                    
+                    <div style="color: #ff00ff;">Sphere S = <span style="color: #fff;">A ∪ B ∪ C ∪ D ∪ E</span></div>
+                    <br>
+                    <div style="color: #00ffff;">Rotate(A) ∪ Rotate(B) = <span style="color: #ffd700;">Sphere 1</span></div>
+                    <div style="color: #00ffff;">Rotate(C) ∪ Move(D) = <span style="color: #ffd700;">Sphere 2</span></div>
+                    <br>
+                    <div style="color: #555;">// E is a center point of measure zero (negligible)</div>
+                    
+                    <!-- Overlay stamp -->
+                    <div style="position: absolute; bottom: 20px; left: 20px; border: 2px solid #ff00ff; color: #ff00ff; padding: 5px 10px; transform: rotate(-15deg); font-weight: bold; opacity: 0.7;">
+                        NON-MEASURABLE
+                    </div>
+                </div>
+
+                <p style="margin-top: 20px;">
+                    این مجموعه‌ها "حجم" ندارند. یعنی اگر بپرسید "حجم قطعه A چقدر است؟" ریاضیات پاسخی ندارد (Undefined). وقتی آن‌ها را می‌چرخانیم، تراکم نقاط در فضا تغییر می‌کند و فضای خالی را پر می‌کنند.
+                </p>
+            </section>
+
+        </div>
+
+        <!-- Holographic Footer -->
+        <footer style="background: transparent; border: none; padding: 60px 20px 40px; position: relative; overflow: hidden;">
+            <!-- Dual Glow -->
+            <div style="position: absolute; top: 50%; left: 30%; transform: translate(-50%, -50%); width: 200px; height: 100px; background: #00ffff; filter: blur(90px); opacity: 0.1;"></div>
+            <div style="position: absolute; top: 50%; left: 70%; transform: translate(-50%, -50%); width: 200px; height: 100px; background: #ff00ff; filter: blur(90px); opacity: 0.1;"></div>
+            
+            <div style="position: relative; z-index: 1; text-align: center;">
+                <p style="font-size: 1.1rem; color: #fff; margin-bottom: 8px; font-weight: 500;">
+                    تهیه و تنظیم: <span style="background: linear-gradient(to right, #00ffff, #ff00ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">عماد فاریابی</span>
+                </p>
+                <p style="font-size: 0.9rem; color: #888; margin: 0; letter-spacing: 1px;">
+                    پروژه مقدمه‌ای بر اثبات - پاییز ۱۴۰۴
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="project9" class="content-page"><div class="placeholder-page"><i class="fas fa-satellite"></i><h2>تحقیق شماره ۹</h2><p>محتوا به زودی اضافه می‌شود...</p></div></div>
+    <div id="project10" class="content-page"><div class="placeholder-page"><i class="fas fa-flag-checkered"></i><h2>تحقیق شماره ۱۰</h2><p>محتوا به زودی اضافه می‌شود...</p></div></div>
+
+
+    <script>
+        function openProject(projectId) {
+            // Hide Home Page
+            document.getElementById('home-page').style.display = 'none';
+            // Hide all other projects
+            var pages = document.getElementsByClassName('content-page');
+            for(var i=0; i<pages.length; i++) { pages[i].style.display = 'none'; }
+            // Show selected project
+            document.getElementById(projectId).style.display = 'block';
+            // Show Home Button
+            document.getElementById('homeBtn').classList.remove('hidden');
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function goHome() {
+            // Hide all projects
+            var pages = document.getElementsByClassName('content-page');
+            for(var i=0; i<pages.length; i++) { pages[i].style.display = 'none'; }
+            // Show Home Page
+            document.getElementById('home-page').style.display = 'block';
+            // Hide Home Button
+            document.getElementById('homeBtn').classList.add('hidden');
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
